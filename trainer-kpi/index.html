@@ -4,26 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>予実まとめ（試作）</title>
-  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
   <header class="top">
-    <strong>予実まとめ</strong><span class="tag">試作 v3.3</span>
+    <strong>予実まとめ</strong><span class="tag">試作 v3.4</span>
     <button type="button" class="topbtn" id="reload" hidden>CSVを読み込み直す</button>
   </header>
 
   <!-- 読み込む前：最初の画面 -->
   <main id="welcome">
     <section class="card hero" id="step1">
-      <h2>CSVを読み込む</h2>
-      <p class="lead">Driveの「Gym's データ」→「latest」から、<b>3つのファイル</b>をまとめて選びます。</p>
+      <h2>3つのファイルで、チームの週次MTG資料をつくる</h2>
+      <p class="lead">予約システム「<b>Gym's</b>」の「データ処理一覧」から書き出した<b>3つのCSV</b>を、まとめて選びます。<br><small>（自動で書き出している場合：Driveの「Gym's データ」→「latest」）</small></p>
       <ul class="files3">
         <li><b>予約実行日</b><span>担当・新規の判定</span></li>
         <li><b>セッション日</b><span>実施済み・予約・着地見込み</span></li>
         <li><b>チケット付与日</b><span>入金・新規</span></li>
       </ul>
       <div class="btns">
-        <label class="filebtn">CSVを選ぶ<input type="file" id="files" accept=".csv,text/csv" multiple></label>
+        <label class="filebtn">3つのファイルを選ぶ<input type="file" id="files" accept=".csv,text/csv" multiple></label>
         <button type="button" class="ghost" id="demo">架空のデータで試す</button>
       </div>
       <p class="sub" id="loaded"></p>
@@ -96,9 +96,9 @@
     </main>
   </div>
   <script src="app.js?v=21"></script>
-  <script src="mtg.js?v=11"></script>
+  <script src="mtg.js?v=12"></script>
   <script src="freq.js?v=7"></script>
   <script src="ui.js?v=3"></script>
-  <script src="i18n.js?v=6"></script>
+  <script src="i18n.js?v=7"></script>
 </body>
 </html>

@@ -63,6 +63,10 @@
     ['チェックが入っているものは「消化扱い」で実施に数えます。会員様の事情で消化にしないものは、チェックを外してください（このiPadに保存）。', 'Ticked = counted as a used session. Untick if you waive it for the client (saved on this device).'],
     ['消化扱い', 'Counted'], ['計算のルール', 'Calculation rules'], ['自動：', 'Auto: '], ['更新・追加', 'Renewal/add-on'], ['マンツーマン', '1-on-1'], ['ペア', 'Pair'], ['券', ' pass'], ['回コース', '-session course'],
     ['次回予約なし（離脱を除く）', 'No next booking (excl. left)'], ['押すと、その人だけ表示', 'Tap to show only them'], ['次回予約なしだけ', 'No next booking only'], ['入会（実数値）', 'New members (actual)'], ['実数値÷目標', 'Actual ÷ goal'], ['参考（CSVからの自動判定）：新規チケット ', 'Reference (auto from CSV): new tickets '], ['。実数値は手入力の数字を使います。', '. Actual uses the numbers you type.'], ['実数/目標：', 'actual/goal: '], ['なし', 'None'],
+    ['3つのファイルで、チームの週次MTG資料をつくる', 'Choose your 3 gym files to make a weekly update for your team'], ['予約システム「', 'From the booking system "'], ['」の「データ処理一覧」から書き出した', '" (Data export list), choose the '], ['を、まとめて選びます。', ' together.'], ['（自動で書き出している場合：Driveの「Gym\'s データ」→「latest」）', '(If exported automatically: Drive "Gym\'s data" → "latest")'], ['3つのファイルを選ぶ', 'Choose 3 files'], ['3つのCSV', '3 CSV files'],
+    ['うち確認待ち ', 'to confirm: '], ['受講済み ', 'Completed '], ['確認待ち ', 'Attendance to confirm '], ['受講確認待ち ', 'Attendance to confirm '], ['要確認', 'Please confirm'], ['未入力・自動判定 ', 'Not entered · auto-detected '],
+    ['「確認待ち」＝日付は過ぎたがCSVでまだ「予約中」の分（受講済みに変わっていない）。', '"To confirm" = date has passed but the CSV still says "booked" (not yet marked completed). '],
+    ['実数値が未入力。CSVの自動判定では新規 ', 'actual not entered yet. Auto-detected new tickets in CSV: '],
     ['✓ 自動保存しました', '✓ Saved'], ['試作', 'beta'], ['枠', ' slots'], ['分', ''],
     ['件から作成', ' rows'], ['次回予約日：', 'Next booking: '], ['前月：', 'Last month: ']
   ].sort(function (a, b) { return b[0].length - a[0].length; });
@@ -73,7 +77,7 @@
     var t = s.trim(); if (WD[t]) return s.replace(t, WD[t]);
     s = s.replace(/(\d{4})年(\d{1,2})月/g, function (m, y, mo) { return MON[+mo - 1] + ' ' + y; });
     s = s.replace(/【(\d{1,2})月】/g, function (m, mo) { return '[' + MON[+mo - 1] + '] '; });
-    s = s.replace(/(\d)週目(MT時点)?/g, 'Week $1').replace(/(\d)週 /g, 'W$1 ');
+    s = s.replace(/(\d)週目(MT時点)?/g, 'Week $1').replace(/(\d)週 /g, 'W$1 ').replace(/(\d)週（(\d+)\/(\d+)〜(\d+)）/g, function (_, w, m, a, b) { return 'Week ' + w + ' (' + ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m] + ' ' + a + '–' + b + ')'; });
     D.forEach(function (p) { if (s.indexOf(p[0]) >= 0) s = s.split(p[0]).join(p[1]); });
     s = s.replace(/(\d+)本/g, '$1').replace(/(\d+)件/g, '$1').replace(/(\d+)人/g, '$1').replace(/(\d+)組/g, '$1').replace(/(\d+)回/g, '$1x');
     return s.replace(/■(?! )/g, '■ ').replace(/（/g, ' (').replace(/）/g, ')').replace(/／/g, ' / ').replace(/：/g, ': ').replace(/、/g, ', ').replace(/。/g, '. ').replace(/・/g, ', ');
