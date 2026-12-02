@@ -249,6 +249,7 @@
     h += sec('セッション頻度表', '稼働組数＝その月に来た組（予約を含む）。週2＝その7日間に2回以上。週1＝アフター抜いた総数−週2。セッション数＝週2×8＋週1×2', function (nm, d) { return blockFreq(nm, W, C7, d.AG); });
     h += sec('既存会員へのアプローチ', '', function (nm) { return blockWeekNotes(nm, W, 'appr'); });
     h += sec('先週店舗MT振り返り（行動アクション＆結果）', '', function (nm) { return blockWeekNotes(nm, W, 'rev'); });
+    h = '<div class="pdfbar"><button type="button" id="mtgpdf">📄 MTG資料をPDFにする</button><span class="sub">入力欄や操作ボタンを外した、配布用のきれいな資料を作ります（A4横）。</span></div>' + h;
     box.innerHTML = h;
     $('report').textContent = ps.map(function (p) { cur = p.id; return reportText(p.name, W, data[p.id]); }).join('\n');
   }

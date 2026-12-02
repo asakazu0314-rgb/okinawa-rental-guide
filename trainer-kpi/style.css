@@ -212,3 +212,32 @@ table.paylist .nw { color: #1e8449; font-weight: 700; }
 .payissue { margin: 8px 0 12px; padding: 8px 10px; border-radius: 8px; background: #f7f9fb; }
 .payissue.bad { background: #fdecea; color: #922b21; }
 .paynone { margin: 4px 0 12px; }
+
+/* v3.6 MTG資料をPDFに */
+.pdfbar { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:0 0 12px; }
+.pdfbar button { min-height:40px; }
+#printdoc { display:none; }
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  body.printing-mtg > *:not(#printdoc) { display:none !important; }
+  body.printing-mtg { background:#fff !important; }
+  body.printing-mtg #printdoc { display:block; font-size:10.5px; color:#111; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  #printdoc .pdhead { border-bottom:2px solid #1f4e5f; margin-bottom:8px; padding-bottom:4px; }
+  #printdoc .pdhead h1 { font-size:18px; margin:0; color:#1f4e5f; }
+  #printdoc .pdhead p { margin:2px 0 0; font-size:11px; color:#555; }
+  #printdoc .tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:6px; }
+  #printdoc .tile { padding:6px 8px; border:1px solid #ccd; border-radius:6px; break-inside:avoid; }
+  #printdoc .tv { font-size:16px; }
+  #printdoc .mh { font-size:13px; margin:10px 0 4px; padding-top:4px; break-after:avoid; }
+  #printdoc .mh small { font-size:9px; }
+  #printdoc .tablewrap { overflow:visible !important; }
+  #printdoc table { font-size:10px; width:100%; }
+  #printdoc table th, #printdoc table td { padding:3px 5px !important; }
+  #printdoc table.mt.blk, #printdoc table.paylist, #printdoc table { break-inside:avoid; }
+  #printdoc table.mt.blk td.nc, #printdoc table.mt.blk th.nc { min-width:0; width:22%; }
+  #printdoc .pmemo { white-space:pre-wrap; font-size:10px; min-height:14px; }
+  #printdoc .pval { font-weight:600; }
+  #printdoc .paydet summary { font-size:11px; list-style:none; }
+  #printdoc table.paylist { min-width:0; width:auto; font-size:9.5px; }
+  #printdoc .sub { font-size:9px; }
+}

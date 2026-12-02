@@ -72,6 +72,7 @@
     ['セッションの記録がまだない新規のお客様などは、担当を自動で決められません。下で担当を選んでください。', 'New clients with no sessions yet cannot be assigned automatically. Choose a trainer below.'],
     ['集計に入っていないチケット ', 'Tickets not counted: '], ['（理由つき）', ' (with reason)'], ['集計から外す設定', 'Excluded'], ['手動で無効化', 'Manually disabled'], ['集計から外す', 'Exclude'], ['選ぶ（担当不明）', 'Choose (unknown)'], ['自動', 'Auto'],
     ['チケット付与日のファイル：この月 ', 'Ticket file: this month '], ['・最新の付与 ', ' · latest '],
+    ['📄 MTG資料をPDFにする', '📄 Save meeting report as PDF'], ['入力欄や操作ボタンを外した、配布用のきれいな資料を作ります（A4横）。', 'Makes a clean handout without input boxes or buttons (A4 landscape).'], ['時点　｜　表示：', ' snapshot | View: '], ['　｜　週：', ' | Weeks: '],
     ['✓ 自動保存しました', '✓ Saved'], ['試作', 'beta'], ['枠', ' slots'], ['分', ''],
     ['件から作成', ' rows'], ['次回予約日：', 'Next booking: '], ['前月：', 'Last month: ']
   ].sort(function (a, b) { return b[0].length - a[0].length; });
