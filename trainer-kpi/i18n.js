@@ -67,6 +67,11 @@
     ['うち確認待ち ', 'to confirm: '], ['受講済み ', 'Completed '], ['確認待ち ', 'Attendance to confirm '], ['受講確認待ち ', 'Attendance to confirm '], ['要確認', 'Please confirm'], ['未入力・自動判定 ', 'Not entered · auto-detected '],
     ['「確認待ち」＝日付は過ぎたがCSVでまだ「予約中」の分（受講済みに変わっていない）。', '"To confirm" = date has passed but the CSV still says "booked" (not yet marked completed). '],
     ['実数値が未入力。CSVの自動判定では新規 ', 'actual not entered yet. Auto-detected new tickets in CSV: '],
+    ['入金の明細 ', 'Payment details: '], ['（誰から・いつ・いくら）', ' (who, when, how much)'], ['付与日', 'Date'], ['お客様', 'Client'], ['チケット', 'Ticket'], ['金額', 'Amount'], ['区分', 'Type'], ['担当', 'Trainer'], ['新規', 'New'], ['更新・追加', 'Renewal'], ['理由', 'Reason'],
+    ['この月の入金はまだありません。', 'No payments this month yet.'], ['担当が決まっていない入金 ', 'Payments with no trainer: '], ['— どのトレーナーにも入っていません。', '— not counted for any trainer.'],
+    ['セッションの記録がまだない新規のお客様などは、担当を自動で決められません。下で担当を選んでください。', 'New clients with no sessions yet cannot be assigned automatically. Choose a trainer below.'],
+    ['集計に入っていないチケット ', 'Tickets not counted: '], ['（理由つき）', ' (with reason)'], ['集計から外す設定', 'Excluded'], ['手動で無効化', 'Manually disabled'], ['集計から外す', 'Exclude'], ['選ぶ（担当不明）', 'Choose (unknown)'], ['自動', 'Auto'],
+    ['チケット付与日のファイル：この月 ', 'Ticket file: this month '], ['・最新の付与 ', ' · latest '],
     ['✓ 自動保存しました', '✓ Saved'], ['試作', 'beta'], ['枠', ' slots'], ['分', ''],
     ['件から作成', ' rows'], ['次回予約日：', 'Next booking: '], ['前月：', 'Last month: ']
   ].sort(function (a, b) { return b[0].length - a[0].length; });

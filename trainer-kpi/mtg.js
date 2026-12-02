@@ -61,6 +61,44 @@
     var ow = K.owners();
     return K.tickets.filter(function (k) { return k.date.slice(0, 7) === month && K.isCourse(k) && ow[k.cust] !== K.EXCL && K.ownerOf(k.cust) === cur; });
   }
+  // 入金の明細（誰から・いつ・いくら）。集計に入っていないチケットは理由つきで別に出す
+  function payList(rows, showOwner) {
+    if (!rows.length) return '';
+    var ow = K.owners(), st = K.staffList();
+    return '<table class="paylist"><tr><th>付与日</th><th>お客様</th><th>チケット</th><th>金額</th><th>区分</th>' + (showOwner ? '<th>担当</th>' : '') + '</tr>' + rows.map(function (k) {
+      var sel = '';
+      if (showOwner) {
+        var auto = ow[k.cust] ? '' : K.ownerOf(k.cust);
+        sel = '<td><select data-pcust="' + esc(k.cust) + '"><option value="">' + (auto ? '自動' : '選ぶ（担当不明）') + '</option>' + st.map(function (p) { return '<option value="' + esc(p.id) + '"' + (ow[k.cust] === p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') +
+          '<option value="' + K.EXCL + '"' + (ow[k.cust] === K.EXCL ? ' selected' : '') + '>集計から外す</option></select></td>';
+      }
+      return '<tr><td>' + +k.date.slice(5, 7) + '/' + +k.date.slice(8, 10) + '</td><td class="l">' + esc(k.custName || k.cust) + '</td><td class="l">' + esc(k.name) + '</td><td>' + yen(k.price) + '</td><td>' + (K.isNewTicket(k) ? '<span class="nw">新規</span>' : '更新・追加') + '</td>' + sel + '</tr>';
+    }).join('') + '</table>';
+  }
+  function payLandNote(P) {
+    var o = gobj(cur); if (!has(o.payLand) || +o.payLand >= sum(P)) return '';
+    return '<p class="payissue bad"><small>⚠️ 月末着地予定が手入力（' + yen(+o.payLand) + '）で、実数値の合計 ' + yen(sum(P)) + ' より少なくなっています。新しい入金は手入力の着地には足されません。空欄にすると実数値を使います。</small></p>';
+  }
+  function payDetail() {
+    var L = monthTickets().slice().sort(function (a, b) { return a.at < b.at ? -1 : 1; });
+    if (!L.length) return '<p class="sub paynone">この月の入金はまだありません。</p>';
+    return '<details class="paydet" open><summary>入金の明細 ' + L.length + '件（誰から・いつ・いくら）</summary>' + payList(L, false) + '</details>';
+  }
+  // 店全体：担当が決まっていない入金と、集計に入っていないチケット
+  function payIssues() {
+    var ow = K.owners(), st = K.staffList().map(function (p) { return p.id; });
+    var all = K.tickets.filter(function (k) { return k.date.slice(0, 7) === month; });
+    var noOwner = all.filter(function (k) { if (!K.isCourse(k) || ow[k.cust] === K.EXCL) return false; var o = K.ownerOf(k.cust); return !o || st.indexOf(o) < 0; });
+    var out = all.filter(function (k) { return !K.isCourse(k) || ow[k.cust] === K.EXCL; });
+    function why(k) { return ow[k.cust] === K.EXCL ? '集計から外す設定' : k.manual ? '手動で無効化（' + esc(k.manual.slice(0, 10)) + '）' : /サプリ/.test(k.name) ? 'サプリ' : !(k.price > 0) ? '0円' : ''; }
+    var h = '';
+    if (noOwner.length) h += '<div class="payissue bad"><b>⚠️ 担当が決まっていない入金 ' + noOwner.length + '件（' + yen(noOwner.reduce(function (a, k) { return a + k.price; }, 0)) + '）— どのトレーナーにも入っていません。</b><br><small>セッションの記録がまだない新規のお客様などは、担当を自動で決められません。下で担当を選んでください。</small>' + payList(noOwner, true) + '</div>';
+    if (out.length) h += '<details class="payissue"><summary>集計に入っていないチケット ' + out.length + '件（理由つき）</summary><table class="paylist"><tr><th>付与日</th><th>お客様</th><th>チケット</th><th>金額</th><th>理由</th></tr>' +
+      out.map(function (k) { return '<tr><td>' + +k.date.slice(5, 7) + '/' + +k.date.slice(8, 10) + '</td><td class="l">' + esc(k.custName || k.cust) + '</td><td class="l">' + esc(k.name) + '</td><td>' + yen(k.price) + '</td><td class="l">' + why(k) + '</td></tr>'; }).join('') + '</table></details>';
+    var last = all.map(function (k) { return k.at; }).sort().pop();
+    if (all.length) h += '<p class="sub">チケット付与日のファイル：この月 ' + all.length + '件・最新の付与 ' + esc((last || '').slice(5, 16).replace('-', '/')) + '</p>';
+    return h;
+  }
   function payments(W) { var a = [0, 0, 0, 0, 0]; monthTickets().forEach(function (k) { var i = wk(k.date, W); if (i >= 0) a[i] += k.price; }); return a; }
   function newMembers(W) {
     var a = [0, 0, 0, 0, 0], byCh = {}, seen = {}, list = [];
@@ -201,7 +239,8 @@
     var h = '<div class="tiles">' + tile('入金（月末着地予定）', yen(tP), tPG ? '目標 ' + yen(tPG) : '目標 未入力', tPG, tP) +
       tile('セッション 着地見込み', tL + '<small>本</small>', '実施済み ' + tD + '本' + (tPd ? '（うち確認待ち ' + tPd + '）' : '') + (tSG ? '・目標 ' + tSG : ''), tSG, tL) +
       (anyNA ? tile('入会（実数値）', tN + '<small>組</small>', tNG ? '目標 ' + tNG + '組' : '目標 未入力', tNG, tN) : tile('入会（実数値）', '<span class="needchk">要確認</span>', '未入力・自動判定 ' + tAuto + '件', 0, 0)) + tile('カウンセリング対応', tC + '<small>件</small>', '今月（済）', 0, 0) + '</div>';
-    h += sec('入金売上', '', function (nm, d) { return blockGoal(nm, W, 'pay', yen, d.P, null, true, 'payNote'); });
+    h += sec('入金売上', '', function (nm, d) { return blockGoal(nm, W, 'pay', yen, d.P, null, true, 'payNote') + payLandNote(d.P) + payDetail(); });
+    h = h.replace('<h3 class="mh">■入金売上</h3>', '<h3 class="mh">■入金売上</h3>' + payIssues());
     h += sec('セッション数', '実数値＝MT時点までに終わった分（本日分を含む）。「確認待ち」＝日付は過ぎたがCSVでまだ「予約中」の分（受講済みに変わっていない）。月末着地予定＝実数値＋これからの予約', function (nm, d) { return blockGoal(nm, W, 'sess', String, d.SE.done, d.SE.land, false, 'sessNote', d.SE.pend); });
     h += sec('入会目標及び実数値', '新規獲得目標件数と、達成するための行動も備考に記載', function (nm, d) { return blockNew(nm, W, d.NM); });
     h += sec('カウンセリング対応数', '※カウンセリングと無料体験は同義', function (nm, d) { return blockCounsel(nm, W, d.CO); });
@@ -270,6 +309,7 @@
   });
   document.addEventListener('change', function (e) {
     var t = e.target;
+    if (t.dataset && t.dataset.pcust) { K.setOwner(t.dataset.pcust, t.value); return; }
     if (t.id === 'mstaff') { cfg.staff = t.value; saveAndRender(); return; }
     if (t.id === 'mweek') { cfg.week = t.value; cfg.weekSet = true; saveAndRender(); return; }
     if (t.dataset && t.dataset.cst) { (counsel[month] || []).forEach(function (c) { if (c.id === t.dataset.cst) c.st = t.value; }); S('kpi-counsel', counsel); K.rerender(); return; }

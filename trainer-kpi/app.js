@@ -45,7 +45,7 @@
     var seen = {}; tickets.forEach(function (k) { seen[k.id] = 1; });
     var n = 0, ds = [];
     t.slice(1).forEach(function (c) {
-      var k = { id: c[I.id], name: c[I.name] || '', price: Number(c[I.price]) || 0, count: Number(c[I.count]) || 0,
+      var k = { id: c[I.id], name: c[I.name] || '', price: Number(String(c[I.price] || '0').replace(/[^\d.-]/g, '')) || 0, count: Number(c[I.count]) || 0,
         date: nd(c[I.at]).slice(0, 10), at: nd(c[I.at]), manual: I.manual >= 0 ? c[I.manual] : '', cust: c[I.cust] || '', custName: c[I.custName] || '' };
       if (!k.date || seen[k.id]) return;
       seen[k.id] = 1; tickets.push(k); ds.push(k.date); n++;
@@ -434,6 +434,7 @@
     countSlots: countSlots, today: today, useSrc: function (m) { return !!useSrc[m]; },
     isCourse: isCourse, isConsumed: isConsumed, isNewTicket: isNewTicket, ownerOf: ownerOf, owners: function () { return owners; },
     staffList: staffList, saveGoals: function () { saveGoals(goals); }, yen: yen, esc: esc, isGroupMenu: isGroupMenu,
-    rerender: function () { render(); }
+    rerender: function () { render(); },
+    setOwner: function (c, v) { if (v) owners[c] = v; else delete owners[c]; try { localStorage.setItem('kpi-owner', JSON.stringify(owners)); } catch (er) {} render(); }
   };
 })();
