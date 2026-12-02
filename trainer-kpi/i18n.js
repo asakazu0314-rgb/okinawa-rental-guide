@@ -73,6 +73,9 @@
     ['集計に入っていないチケット ', 'Tickets not counted: '], ['（理由つき）', ' (with reason)'], ['集計から外す設定', 'Excluded'], ['手動で無効化', 'Manually disabled'], ['集計から外す', 'Exclude'], ['選ぶ（担当不明）', 'Choose (unknown)'], ['自動', 'Auto'],
     ['チケット付与日のファイル：この月 ', 'Ticket file: this month '], ['・最新の付与 ', ' · latest '],
     ['📄 MTG資料をPDFにする', '📄 Save meeting report as PDF'], ['入力欄や操作ボタンを外した、配布用のきれいな資料を作ります（A4横）。', 'Makes a clean handout without input boxes or buttons (A4 landscape).'], ['時点　｜　表示：', ' snapshot | View: '], ['　｜　週：', ' | Weeks: '],
+    ['■今月の要点', '■ Summary this month'], ['トレーナー', 'Trainer'], ['入金売上', 'Payments'], ['セッション数', 'Sessions'], ['入会', 'New members'], ['カウンセリング', 'Counseling'], ['月末着地', 'Month-end forecast'], ['実施済み', 'Done'], ['対応', 'Handled'], ['予定', 'Planned'], ['要点', 'Key points'],
+    ['：セッションは目標まであと ', ': sessions short of goal by '], ['（着地 ', ' (forecast '], ['：入金は目標まであと ', ': payments short of goal by '], ['：入会は目標まであと ', ': new members short of goal by '], ['：入会の実数値が未入力（要確認）', ': new-member actual not entered (please confirm)'], ['：受講確認待ちのセッション ', ': sessions waiting for attendance check: '], ['（Gym\'sでステータスの確認）', ' (check status in Gym\'s)'],
+    ['自動判定 ', 'auto: '], ['店舗合計の目標・達成率は、全員の目標が入っているときだけ出します。', 'Store-total goal and rate appear only when every trainer has a goal.'], ['目標が未入力、または全員が目標に届く見込みです。', 'No goals entered, or everyone is on track.'], ['目標達成の見込み：', 'On track: '], ['達成率＝月末着地÷目標（入会は実数値÷目標）。緑100%以上・黄80%以上・赤80%未満。', 'Rate = month-end forecast ÷ goal (new members: actual ÷ goal). Green ≥100%, yellow ≥80%, red <80%.'],
     ['✓ 自動保存しました', '✓ Saved'], ['試作', 'beta'], ['枠', ' slots'], ['分', ''],
     ['件から作成', ' rows'], ['次回予約日：', 'Next booking: '], ['前月：', 'Last month: ']
   ].sort(function (a, b) { return b[0].length - a[0].length; });

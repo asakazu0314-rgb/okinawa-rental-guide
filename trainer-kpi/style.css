@@ -241,3 +241,20 @@ table.paylist .nw { color: #1e8449; font-weight: 700; }
   #printdoc table.paylist { min-width:0; width:auto; font-size:9.5px; }
   #printdoc .sub { font-size:9px; }
 }
+
+/* v3.7 PDFの1ページ目：要点 */
+@media print {
+  #printdoc .sumpage { break-after: page; }
+  #printdoc .sumpage h2 { font-size:14px; margin:6px 0; color:#1f4e5f; }
+  #printdoc table.sumt { width:100%; border-collapse:collapse; font-size:11px; }
+  #printdoc table.sumt th, #printdoc table.sumt td { border:1px solid #cfd6de; padding:5px 6px !important; text-align:right; }
+  #printdoc table.sumt thead th { background:#e4e8ec; text-align:center; font-size:10px; }
+  #printdoc table.sumt thead th.g1 { background:#e3eef7; } #printdoc table.sumt thead th.g2 { background:#e6f2ea; }
+  #printdoc table.sumt thead th.g3 { background:#fbefe0; } #printdoc table.sumt thead th.g4 { background:#efe9f6; }
+  #printdoc table.sumt tbody th { text-align:left; background:#f6f8fa; }
+  #printdoc table.sumt tr.tot th, #printdoc table.sumt tr.tot td { font-weight:700; background:#eef2f6; border-top:2px solid #8fa0b0; }
+  #printdoc table.sumt td small { display:block; font-size:9px; color:#b9770e; }
+  #printdoc table.sumt td.sr { text-align:center; } #printdoc table.sumt td.ok { color:#1e8449; } #printdoc table.sumt td.warn { color:#b9770e; } #printdoc table.sumt td.bad { color:#c0392b; } #printdoc table.sumt td.sd { color:#999; }
+  #printdoc .pts { margin-top:12px; } #printdoc .pts h3 { font-size:13px; margin:0 0 4px; }
+  #printdoc .pts ul { margin:0; padding-left:18px; font-size:11.5px; line-height:1.7; } #printdoc .pts li.good { color:#1e8449; }
+}

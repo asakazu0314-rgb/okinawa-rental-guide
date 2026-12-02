@@ -228,6 +228,13 @@
     $('mweek').value = cfg.week;
     var ps = people(), W = weeks(month), C7 = chunks7(month), data = {};
     ps.forEach(function (p) { cur = p.id; data[p.id] = { P: payments(W), SE: sessions(W), NM: newMembers(W), CO: counselings(W), AG: activeGroups(C7) }; });
+    // PDFの1ページ目（要点）に使う数字
+    window.MTGSummary = ps.map(function (p) {
+      var d = data[p.id], o = gobj(p.id), nt = newTot(o);
+      return { name: p.name, pay: sum(d.P), payLand: has(o.payLand) ? +o.payLand : sum(d.P), payGoal: sum(o.W.pay || []),
+        done: sum(d.SE.done), pend: sum(d.SE.pend), land: d.SE.land, sessGoal: sum(o.W.sess || []),
+        nAct: nt.at, nGoal: nt.gt, nConfirmed: nt.anyA, nAuto: sum(d.NM.a), cDone: sum(d.CO.done), cPlan: sum(d.CO.plan) };
+    });
     function sec(title, sub, fn) {
       return '<h3 class="mh">■' + title + (sub ? '<small>' + sub + '</small>' : '') + '</h3><div class="tablewrap">' +
         ps.map(function (p) { cur = p.id; return '<div data-staff="' + esc(p.id) + '">' + fn(p.name, data[p.id]) + '</div>'; }).join('') + '</div>';
