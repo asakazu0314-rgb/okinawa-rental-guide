@@ -112,11 +112,13 @@
     var prevF = hasPrev ? K.files.filter(function (f) { return f.src === 'session' && f.months[prevMonth(month)]; }).map(function (f) { return esc(f.name); }) : [];
     // サマリー
     var rankN = { S: 0, A: 0, B: 0, C: 0, D: 0 }, two = 0, one = 0, total = 0;
-    list.forEach(function (x) { rankN[x.rank] = (rankN[x.rank] || 0) + 1; total += x.count; if (x.gap != null) { if (x.gap <= 4) two++; else if (x.gap <= 8) one++; } });
+    list.forEach(function (x) { rankN[x.rank] = (rankN[x.rank] || 0) + 1; if (x.gap != null) { if (x.gap <= 4) two++; else if (x.gap <= 8) one++; } });
+    // 合計セッション数：MTG資料と同じ数え方（ペア・3人は同じ時間の全員で1本、マンツーマンは1人1本。直前キャンセルの消化分も含む）
+    total = K.countSlots(K.rows.filter(function (r) { return r.src === 'session' && r.date.slice(0, 7) === month && (r.st !== K.CANCEL || K.isConsumed(r)); })).n;
     var h = '<p class="srcline">📄 ' + src.join('、') + (aux.length ? '　｜　次回予約日：' + aux.join('、') : '') + (prevF.length ? '　｜　前月：' + prevF.join('、') : '') + '</p>';
     h += '<div class="tiles ftiles">' +
       '<div class="tile"><span class="tl">会員数（組数）</span><span class="tv">' + list.length + '</span></div>' +
-      '<div class="tile"><span class="tl">合計セッション数</span><span class="tv">' + total + '</span></div>' +
+      '<div class="tile"><span class="tl">合計セッション数<small>ペア・3人は1本で数える（MTG資料と同じ）</small></span><span class="tv">' + total + '</span></div>' +
       '<div class="tile"><span class="tl">週2ペース以上（平均4.0日以下）</span><span class="tv">' + two + '<small>人</small></span></div>' +
       '<div class="tile"><span class="tl">週1ペース（4.0〜8.0日）</span><span class="tv">' + one + '<small>人</small></span></div>' +
       '<div class="tile tnext' + (ui.nonext ? ' on' : '') + '" id="fnonext" role="button"><span class="tl">次回予約なし（離脱を除く）</span><span class="tv">' + list.filter(noNext).length + '<small>人</small></span><span class="ts">押すと、その人だけ表示</span></div>' +

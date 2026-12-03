@@ -78,6 +78,7 @@
     ['自動判定 ', 'auto: '], ['店舗合計の目標・達成率は、全員の目標が入っているときだけ出します。', 'Store-total goal and rate appear only when every trainer has a goal.'], ['目標が未入力、または全員が目標に届く見込みです。', 'No goals entered, or everyone is on track.'], ['目標達成の見込み：', 'On track: '], ['達成率＝月末着地÷目標（入会は実数値÷目標）。緑100%以上・黄80%以上・赤80%未満。', 'Rate = month-end forecast ÷ goal (new members: actual ÷ goal). Green ≥100%, yellow ≥80%, red <80%.'],
     ['受講済み＋確認待ち ', 'Total incl. awaiting: '], ['受講確認待ち', 'Awaiting attendance confirmation'], ['日付は過ぎたが、まだ「予約中」', 'date passed, still "booked"'], ['・受講確認待ち ', ' · awaiting attendance confirmation '],
     ['受講済み＝Gym\'sで「受講済み」になった分（前日22時以降のキャンセルも含む）。受講確認待ち＝日付は過ぎた（本日分を含む）が、まだ「予約中」の分。月末着地予定＝受講済み＋受講確認待ち＋これからの予約', 'Confirmed = marked "attended" in Gym\'s (incl. late cancels after 10pm the day before). Awaiting = date has passed (incl. today) but still "booked". Month-end forecast = confirmed + awaiting + upcoming bookings'],
+    ['ペア・3人は1本で数える（MTG資料と同じ）', 'Pair / trio counted as 1 (same as meeting report)'],
     ['✓ 自動保存しました', '✓ Saved'], ['試作', 'beta'], ['枠', ' slots'], ['分', ''],
     ['件から作成', ' rows'], ['次回予約日：', 'Next booking: '], ['前月：', 'Last month: ']
   ].sort(function (a, b) { return b[0].length - a[0].length; });
