@@ -19,12 +19,12 @@
       rows.push(t);
     }
     var h = '<div class="sumpage"><h2>■今月の要点</h2><table class="sumt"><thead>' +
-      '<tr><th rowspan="2">トレーナー</th><th colspan="4" class="g1">入金売上</th><th colspan="4" class="g2">セッション数</th><th colspan="3" class="g3">入会</th><th colspan="2" class="g4">カウンセリング</th></tr>' +
-      '<tr><th class="g1">実数値</th><th class="g1">月末着地</th><th class="g1">目標</th><th class="g1">達成率</th><th class="g2">実施済み</th><th class="g2">月末着地</th><th class="g2">目標</th><th class="g2">達成率</th><th class="g3">実数値</th><th class="g3">目標</th><th class="g3">達成率</th><th class="g4">対応</th><th class="g4">予定</th></tr></thead><tbody>' +
+      '<tr><th rowspan="2">トレーナー</th><th colspan="4" class="g1">入金売上</th><th colspan="5" class="g2">セッション数</th><th colspan="3" class="g3">入会</th><th colspan="2" class="g4">カウンセリング</th></tr>' +
+      '<tr><th class="g1">実数値</th><th class="g1">月末着地</th><th class="g1">目標</th><th class="g1">達成率</th><th class="g2">受講済み</th><th class="g2">受講確認待ち</th><th class="g2">月末着地</th><th class="g2">目標</th><th class="g2">達成率</th><th class="g3">実数値</th><th class="g3">目標</th><th class="g3">達成率</th><th class="g4">対応</th><th class="g4">予定</th></tr></thead><tbody>' +
       rows.map(function (x) {
         return '<tr' + (x.total ? ' class="tot"' : '') + '><th>' + x.name + '</th>' +
           '<td>' + yen(x.pay) + '</td><td>' + yen(x.payLand) + '</td><td>' + (x.payGoal ? yen(x.payGoal) : '—') + '</td>' + rate(x.payLand, x.payGoal) +
-          '<td>' + x.done + (x.pend ? '<small>うち確認待ち ' + x.pend + '</small>' : '') + '</td><td>' + x.land + '</td><td>' + (x.sessGoal || '—') + '</td>' + rate(x.land, x.sessGoal) +
+          '<td><b>' + (x.done - x.pend) + '</b></td><td>' + (x.pend || 0) + '</td><td>' + x.land + '</td><td>' + (x.sessGoal || '—') + '</td>' + rate(x.land, x.sessGoal) +
           (x.nConfirmed ? '<td>' + x.nAct + '</td>' : '<td><span class="needchk">要確認</span><small>自動判定 ' + x.nAuto + '件</small></td>') + '<td>' + (x.nGoal || '—') + '</td>' + (x.nConfirmed ? rate(x.nAct, x.nGoal) : '<td class="sr sd">—</td>') +
           '<td>' + x.cDone + '</td><td>' + x.cPlan + '</td></tr>';
       }).join('') + '</tbody></table>';

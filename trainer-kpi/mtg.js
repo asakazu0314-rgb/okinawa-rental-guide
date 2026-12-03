@@ -160,8 +160,11 @@
     var o = gobj(cur), G = o.W[key] || [], gt = sum(G), at = sum(actual), lv = landEditable ? (has(o[key + 'Land']) ? +o[key + 'Land'] : at) : land;
     return '<table class="mt blk">' + head(name, W) + '<th>達成率</th><th class="nc">備考</th></tr>' +
       '<tr><th class="ind">今月目標</th>' + I5.map(function (i) { return '<td>' + (W[i] ? num(G[i], 'data-g="' + key + '" data-i="' + i + '"') : '') + '</td>'; }).join('') +
-      '<td><b>' + (gt ? fmt(gt) : '') + '</b></td><td rowspan="3" class="rate"><b class="' + cls(lv, gt) + '">' + pctS(lv, gt) + '</b><small>着地予定÷目標</small></td><td rowspan="3" class="nc">' + memo(noteKey, 4) + '</td></tr>' +
-      '<tr class="act"><th class="ind">実数値</th>' + actual.map(function (v, i) { return '<td>' + (W[i] ? fmt(v) + (pend && pend[i] ? '<small class="pend">うち確認待ち ' + pend[i] + '</small>' : '') : '') + '</td>'; }).join('') + '<td><b>' + fmt(at) + '</b>' + (pend && sum(pend) ? '<small class="pend">受講済み ' + (at - sum(pend)) + '<br>確認待ち ' + sum(pend) + '</small>' : '') + '</td></tr>' +
+      '<td><b>' + (gt ? fmt(gt) : '') + '</b></td><td rowspan="' + (pend ? 4 : 3) + '" class="rate"><b class="' + cls(lv, gt) + '">' + pctS(lv, gt) + '</b><small>着地予定÷目標</small></td><td rowspan="' + (pend ? 4 : 3) + '" class="nc">' + memo(noteKey, 4) + '</td></tr>' +
+      (pend ? // セッション：「受講済み」を先に、「受講確認待ち」を別の行に。合計（両方を含む）はラベルをつけて小さく
+        '<tr class="act"><th class="ind">受講済み</th>' + actual.map(function (v, i) { return '<td>' + (W[i] ? '<b>' + (v - pend[i]) + '</b>' : '') + '</td>'; }).join('') + '<td><b>' + (at - sum(pend)) + '</b></td></tr>' +
+        '<tr class="pendrow"><th class="ind">受講確認待ち<small>日付は過ぎたが、まだ「予約中」</small></th>' + pend.map(function (v, i) { return '<td>' + (W[i] ? v : '') + '</td>'; }).join('') + '<td><b>' + sum(pend) + '</b><small class="pend">受講済み＋確認待ち ' + at + '</small></td></tr>'
+      : '<tr class="act"><th class="ind">実数値</th>' + actual.map(function (v, i) { return '<td>' + (W[i] ? fmt(v) : '') + '</td>'; }).join('') + '<td><b>' + fmt(at) + '</b></td></tr>') +
       '<tr><th class="ind">月末着地予定</th>' + I5.map(function () { return '<td></td>'; }).join('') + '<td class="land">' +
       (landEditable ? num(o[key + 'Land'], 'data-l="' + key + 'Land" placeholder="' + at + '"') : '<b>' + fmt(land) + '</b>') + '</td></tr></table>';
   }
@@ -244,11 +247,11 @@
     ps.forEach(function (p) { var d = data[p.id], o = gobj(p.id); tP += has(o.payLand) ? +o.payLand : sum(d.P); tD += sum(d.SE.done); tPd += sum(d.SE.pend); tL += d.SE.land; var nt = newTot(o); tN += nt.at; if (nt.anyA) anyNA = true; tAuto += sum(d.NM.a); tNG += nt.gt; tC += sum(d.CO.done); tPG += sum(o.W.pay || []); tSG += sum(o.W.sess || []); });
     function tile(lbl, val, sub, g, v) { return '<div class="tile"><span class="tl">' + lbl + '</span><span class="tv">' + val + '</span><span class="ts">' + sub + (g ? '　<b class="' + cls(v, g) + '">' + pctS(v, g) + '</b>' : '') + '</span></div>'; }
     var h = '<div class="tiles">' + tile('入金（月末着地予定）', yen(tP), tPG ? '目標 ' + yen(tPG) : '目標 未入力', tPG, tP) +
-      tile('セッション 着地見込み', tL + '<small>本</small>', '実施済み ' + tD + '本' + (tPd ? '（うち確認待ち ' + tPd + '）' : '') + (tSG ? '・目標 ' + tSG : ''), tSG, tL) +
+      tile('セッション 着地見込み', tL + '<small>本</small>', '受講済み ' + (tD - tPd) + '本' + (tPd ? '・受講確認待ち ' + tPd + '本' : '') + (tSG ? '・目標 ' + tSG : ''), tSG, tL) +
       (anyNA ? tile('入会（実数値）', tN + '<small>組</small>', tNG ? '目標 ' + tNG + '組' : '目標 未入力', tNG, tN) : tile('入会（実数値）', '<span class="needchk">要確認</span>', '未入力・自動判定 ' + tAuto + '件', 0, 0)) + tile('カウンセリング対応', tC + '<small>件</small>', '今月（済）', 0, 0) + '</div>';
     h += sec('入金売上', '', function (nm, d) { return blockGoal(nm, W, 'pay', yen, d.P, null, true, 'payNote') + payLandNote(d.P) + payDetail(); });
     h = h.replace('<h3 class="mh">■入金売上</h3>', '<h3 class="mh">■入金売上</h3>' + payIssues());
-    h += sec('セッション数', '実数値＝MT時点までに終わった分（本日分を含む）。「確認待ち」＝日付は過ぎたがCSVでまだ「予約中」の分（受講済みに変わっていない）。月末着地予定＝実数値＋これからの予約', function (nm, d) { return blockGoal(nm, W, 'sess', String, d.SE.done, d.SE.land, false, 'sessNote', d.SE.pend); });
+    h += sec('セッション数', '受講済み＝Gym\'sで「受講済み」になった分（前日22時以降のキャンセルも含む）。受講確認待ち＝日付は過ぎた（本日分を含む）が、まだ「予約中」の分。月末着地予定＝受講済み＋受講確認待ち＋これからの予約', function (nm, d) { return blockGoal(nm, W, 'sess', String, d.SE.done, d.SE.land, false, 'sessNote', d.SE.pend); });
     h += sec('入会目標及び実数値', '新規獲得目標件数と、達成するための行動も備考に記載', function (nm, d) { return blockNew(nm, W, d.NM); });
     h += sec('カウンセリング対応数', '※カウンセリングと無料体験は同義', function (nm, d) { return blockCounsel(nm, W, d.CO); });
     h += sec('今後予定しているカウンセリング・無料体験', '（カウンセリング及び無料体験は同義）', function (nm, d) { return blockPlan(nm, W, d.CO); });
@@ -284,7 +287,8 @@
     var tw = wk(K.today(), W), ti = tw >= 0 ? tw : 0, gi = d.AG[ti], out = '【' + +month.slice(5, 7) + '月】' + name + '\n';
     out += '■入金売上　実数値 ' + row(d.P, yen) + '／合計 ' + yen(sum(d.P)) + '　月末着地予定 ' + yen(payLand) + (pg ? '（目標 ' + yen(pg) + '・' + pctS(payLand, pg) + '）' : '') + '\n';
     if (o.payNote) out += '　備考：' + o.payNote + '\n';
-    out += '■セッション数　実数値 ' + row(d.SE.done, String) + '／合計 ' + sum(d.SE.done) + (sum(d.SE.pend) ? '（受講済み ' + (sum(d.SE.done) - sum(d.SE.pend)) + '・受講確認待ち ' + sum(d.SE.pend) + '）' : '') + '　月末着地予定 ' + d.SE.land + (sg ? '（目標 ' + sg + '・' + pctS(d.SE.land, sg) + '）' : '') + '\n';
+    var conf = d.SE.done.map(function (v, i) { return v - d.SE.pend[i]; }), tp = sum(d.SE.pend);
+    out += '■セッション数　受講済み ' + row(conf, String) + '／合計 ' + sum(conf) + (tp ? '\n　受講確認待ち ' + row(d.SE.pend, String) + '／合計 ' + tp + '（受講済み＋確認待ち ' + sum(d.SE.done) + '）\n　' : '　') + '月末着地予定 ' + d.SE.land + (sg ? '（目標 ' + sg + '・' + pctS(d.SE.land, sg) + '）' : '') + '\n';
     if (o.sessNote) out += '　備考：' + o.sessNote + '\n';
     var nt = newTot(o), ngl = CH.filter(function (c) { var x = (o.NG || {})[c] || {}; return sum(x.g || []) || sum(x.a || []); }).map(function (c) { var x = o.NG[c]; return c + ' ' + sum(x.a || []) + '/' + sum(x.g || []); });
     out += !nt.anyA ? '■入会 要確認（実数値が未入力。CSVの自動判定では新規 ' + sum(d.NM.a) + '件）' + (nt.gt ? '（目標 ' + nt.gt + '組）' : '') + '\n' : '■入会 ' + nt.at + '組' + (nt.gt ? '（目標 ' + nt.gt + '組・' + pctS(nt.at, nt.gt) + '）' : '') + (ngl.length ? '（実数/目標：' + ngl.join('、') + '）' : '') + '\n';

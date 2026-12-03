@@ -39,7 +39,7 @@
     ['既存', 'Existing'], ['法人契約', 'Corporate'], ['休会', 'Paused'], ['離脱', 'Left gym'],
     ['オフィシャルLP', 'Official LP'], ['オフィシャル電話', 'Official phone'], ['紹介', 'Referral'], ['その他', 'Other'], ['未設定', 'Not set'],
     ['今後予定', 'upcoming'], ['カウンセリング', 'Counseling'], ['予定', 'Planned'], ['済', 'Done'], ['追加', 'Add'], ['削除', 'Delete'], ['閉じる', 'Close'],
-    ['担当スタッフ', 'Staff'], ['メニュー', 'Menu'], ['日付', 'Date'], ['時刻', 'Time'], ['状態', 'Status'], ['受講済み', 'Done'], ['予約中', 'Booked'], ['キャンセル', 'Cancelled'],
+    ['担当スタッフ', 'Staff'], ['メニュー', 'Menu'], ['日付', 'Date'], ['時刻', 'Time'], ['状態', 'Status'], ['受講済み', 'Confirmed'], ['予約中', 'Booked'], ['キャンセル', 'Cancelled'],
     ['店舗合計', 'Store total'], ['全員', 'Everyone'], ['表示', 'View'], ['週', 'Week'],
     ['1〜7日／8〜14日…', 'Days 1–7 / 8–14 …'], ['毎週木曜のMT時点', 'Weekly Thursday meeting'], ['月曜はじまり', 'Starting Monday'],
     ['予約実行日', 'Booking date'], ['セッション日', 'Session date'], ['チケット付与日', 'Ticket date'],
@@ -64,7 +64,7 @@
     ['消化扱い', 'Counted'], ['計算のルール', 'Calculation rules'], ['自動：', 'Auto: '], ['更新・追加', 'Renewal/add-on'], ['マンツーマン', '1-on-1'], ['ペア', 'Pair'], ['券', ' pass'], ['回コース', '-session course'],
     ['次回予約なし（離脱を除く）', 'No next booking (excl. left)'], ['押すと、その人だけ表示', 'Tap to show only them'], ['次回予約なしだけ', 'No next booking only'], ['入会（実数値）', 'New members (actual)'], ['実数値÷目標', 'Actual ÷ goal'], ['参考（CSVからの自動判定）：新規チケット ', 'Reference (auto from CSV): new tickets '], ['。実数値は手入力の数字を使います。', '. Actual uses the numbers you type.'], ['実数/目標：', 'actual/goal: '], ['なし', 'None'],
     ['3つのファイルで、チームの週次MTG資料をつくる', 'Choose your 3 gym files to make a weekly update for your team'], ['予約システム「', 'From the booking system "'], ['」の「データ処理一覧」から書き出した', '" (Data export list), choose the '], ['を、まとめて選びます。', ' together.'], ['（自動で書き出している場合：Driveの「Gym\'s データ」→「latest」）', '(If exported automatically: Drive "Gym\'s data" → "latest")'], ['3つのファイルを選ぶ', 'Choose 3 files'], ['3つのCSV', '3 CSV files'],
-    ['うち確認待ち ', 'to confirm: '], ['受講済み ', 'Completed '], ['確認待ち ', 'Attendance to confirm '], ['受講確認待ち ', 'Attendance to confirm '], ['要確認', 'Please confirm'], ['未入力・自動判定 ', 'Not entered · auto-detected '],
+    ['うち確認待ち ', 'to confirm: '], ['受講済み ', 'Confirmed '], ['確認待ち ', 'Awaiting '], ['受講確認待ち ', 'Awaiting attendance confirmation '], ['要確認', 'Please confirm'], ['未入力・自動判定 ', 'Not entered · auto-detected '],
     ['「確認待ち」＝日付は過ぎたがCSVでまだ「予約中」の分（受講済みに変わっていない）。', '"To confirm" = date has passed but the CSV still says "booked" (not yet marked completed). '],
     ['実数値が未入力。CSVの自動判定では新規 ', 'actual not entered yet. Auto-detected new tickets in CSV: '],
     ['入金の明細 ', 'Payment details: '], ['（誰から・いつ・いくら）', ' (who, when, how much)'], ['付与日', 'Date'], ['お客様', 'Client'], ['チケット', 'Ticket'], ['金額', 'Amount'], ['区分', 'Type'], ['担当', 'Trainer'], ['新規', 'New'], ['更新・追加', 'Renewal'], ['理由', 'Reason'],
@@ -76,6 +76,8 @@
     ['■今月の要点', '■ Summary this month'], ['トレーナー', 'Trainer'], ['入金売上', 'Payments'], ['セッション数', 'Sessions'], ['入会', 'New members'], ['カウンセリング', 'Counseling'], ['月末着地', 'Month-end forecast'], ['実施済み', 'Done'], ['対応', 'Handled'], ['予定', 'Planned'], ['要点', 'Key points'],
     ['：セッションは目標まであと ', ': sessions short of goal by '], ['（着地 ', ' (forecast '], ['：入金は目標まであと ', ': payments short of goal by '], ['：入会は目標まであと ', ': new members short of goal by '], ['：入会の実数値が未入力（要確認）', ': new-member actual not entered (please confirm)'], ['：受講確認待ちのセッション ', ': sessions waiting for attendance check: '], ['（Gym\'sでステータスの確認）', ' (check status in Gym\'s)'],
     ['自動判定 ', 'auto: '], ['店舗合計の目標・達成率は、全員の目標が入っているときだけ出します。', 'Store-total goal and rate appear only when every trainer has a goal.'], ['目標が未入力、または全員が目標に届く見込みです。', 'No goals entered, or everyone is on track.'], ['目標達成の見込み：', 'On track: '], ['達成率＝月末着地÷目標（入会は実数値÷目標）。緑100%以上・黄80%以上・赤80%未満。', 'Rate = month-end forecast ÷ goal (new members: actual ÷ goal). Green ≥100%, yellow ≥80%, red <80%.'],
+    ['受講済み＋確認待ち ', 'Total incl. awaiting: '], ['受講確認待ち', 'Awaiting attendance confirmation'], ['日付は過ぎたが、まだ「予約中」', 'date passed, still "booked"'], ['・受講確認待ち ', ' · awaiting attendance confirmation '],
+    ['受講済み＝Gym\'sで「受講済み」になった分（前日22時以降のキャンセルも含む）。受講確認待ち＝日付は過ぎた（本日分を含む）が、まだ「予約中」の分。月末着地予定＝受講済み＋受講確認待ち＋これからの予約', 'Confirmed = marked "attended" in Gym\'s (incl. late cancels after 10pm the day before). Awaiting = date has passed (incl. today) but still "booked". Month-end forecast = confirmed + awaiting + upcoming bookings'],
     ['✓ 自動保存しました', '✓ Saved'], ['試作', 'beta'], ['枠', ' slots'], ['分', ''],
     ['件から作成', ' rows'], ['次回予約日：', 'Next booking: '], ['前月：', 'Last month: ']
   ].sort(function (a, b) { return b[0].length - a[0].length; });
